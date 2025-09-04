@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://dbgk7lp47xjrf"]
+
+[ext_resource type="Script" uid="uid://cbb2mt74yfjoc" path="res://scripts/PuyoGame.gd" id="1_n7w5x"]
+[ext_resource type="Texture2D" uid="uid://cjqgyki3cer6j" path="res://assets/playgroundbase.png" id="2_3k4jm"]
+[ext_resource type="PackedScene" uid="uid://bvcngoyxbry5y" path="res://scenes/game_board.tscn" id="3_5n6o4"]
+[ext_resource type="FontFile" uid="uid://bf84mwm0cvfyj" path="res://assets/fonts/PressStart2P.ttf" id="4_f7avh"]
+[ext_resource type="PackedScene" uid="uid://cucyhedsyccer" path="res://scenes/NextPuyoDisplay.tscn" id="5_uic1y"]
+
+[node name="PuyoPuyo" type="Node2D"]
+script = ExtResource("1_n7w5x")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(128, 120)
+texture = ExtResource("2_3k4jm")
+
+[node name="GameBoard" parent="." instance=ExtResource("3_5n6o4")]
+position = Vector2(80, 24)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="ScoreLabel" type="Label" parent="."]
+texture_filter = 1
+offset_left = 8.0
+offset_top = 216.0
+offset_right = 72.0
+offset_bottom = 239.0
+theme_override_fonts/font = ExtResource("4_f7avh")
+theme_override_font_sizes/font_size = 8
+text = "00000000"
+
+[node name="NextPuyoDisplay" parent="." instance=ExtResource("5_uic1y")]
+position = Vector2(180, 39)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

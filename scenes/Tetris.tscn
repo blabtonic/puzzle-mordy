@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid="uid://kdy2v3ayukxd"]
+
+[ext_resource type="Script" uid="uid://b13f37kvpgfhm" path="res://scripts/TetrisGame.gd" id="1_tetris"]
+[ext_resource type="Texture2D" uid="uid://cjqgyki3cer6j" path="res://assets/playgroundbase.png" id="2_bg"]
+
+[node name="TetrisGame" type="Node2D"]
+script = ExtResource("1_tetris")
+
+[node name="Background" type="TextureRect" parent="."]
+modulate = Color(0.3, 0.3, 0.3, 1)
+texture_filter = 1
+offset_right = 256.0
+offset_bottom = 240.0
+texture = ExtResource("2_bg")
+
+[node name="GameBoard" type="Node2D" parent="."]
+position = Vector2(80, 20)
+
+[node name="PieceContainer" type="Node2D" parent="GameBoard"]
+
+[node name="GridContainer" type="Node2D" parent="GameBoard"]
+
+[node name="NextPieceDisplay" type="Node2D" parent="."]
+position = Vector2(180, 40)
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 180.0
+offset_top = 100.0
+offset_right = 240.0
+offset_bottom = 120.0
+text = "Score: 0"
+
+[node name="LevelLabel" type="Label" parent="."]
+offset_left = 180.0
+offset_top = 120.0
+offset_right = 240.0
+offset_bottom = 140.0
+text = "Level: 1"
+
+[node name="GameTimer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]

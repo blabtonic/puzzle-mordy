@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6j8xk4s47xub"]
+
+[ext_resource type="Texture2D" uid="uid://cjqgyki3cer6j" path="res://assets/playgroundbase.png" id="1_p12eq"]
+
+[node name="Playboard" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_p12eq")

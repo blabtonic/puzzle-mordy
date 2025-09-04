@@ -1,0 +1,17 @@
+[gd_scene load_steps=6 format=3 uid="uid://dxvwk5xhmpwty"]
+
+[ext_resource type="Script" uid="uid://bxv7wc8clnrws" path="res://scripts/Puyo.gd" id="1_4xkb5"]
+[ext_resource type="Texture2D" uid="uid://88nxf4m7khin" path="res://assets/ball-pieces/RED-BALL.png" id="2_r4xkb"]
+[ext_resource type="Texture2D" uid="uid://cnbv1xtwjixw1" path="res://assets/ball-pieces/GREEN-BALL.png" id="3_g4xkb"]
+[ext_resource type="Texture2D" uid="uid://c58e2q0bdp17u" path="res://assets/ball-pieces/TEAL-BALL.png" id="4_t4xkb"]
+[ext_resource type="Texture2D" uid="uid://ceoa2sqe8oa2l" path="res://assets/ball-pieces/PEACH-BALL.png" id="5_p4xkb"]
+
+[node name="Puyo" type="Node2D"]
+script = ExtResource("1_4xkb5")
+red_texture = ExtResource("2_r4xkb")
+green_texture = ExtResource("3_g4xkb")
+teal_texture = ExtResource("4_t4xkb")
+peach_texture = ExtResource("5_p4xkb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_r4xkb")

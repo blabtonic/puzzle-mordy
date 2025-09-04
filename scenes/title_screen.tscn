@@ -1,0 +1,112 @@
+[gd_scene load_steps=9 format=3 uid="uid://ddics01huh503"]
+
+[ext_resource type="Texture2D" uid="uid://dftu2lwb8jeb6" path="res://assets/title7.png" id="1_fgkus"]
+[ext_resource type="FontFile" uid="uid://bf84mwm0cvfyj" path="res://assets/fonts/PressStart2P.ttf" id="2_sa3yf"]
+
+[sub_resource type="Animation" id="Animation_sa3yf"]
+resource_name = "starting-scroll"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 240), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s4lrb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 240)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mgrm8"]
+_data = {
+&"RESET": SubResource("Animation_s4lrb"),
+&"starting-scroll": SubResource("Animation_sa3yf")
+}
+
+[sub_resource type="Animation" id="Animation_mgrm8"]
+resource_name = "flashing"
+length = 2.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_dc4i4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e54dn"]
+_data = {
+&"RESET": SubResource("Animation_dc4i4"),
+&"flashing": SubResource("Animation_mgrm8")
+}
+
+[node name="TitleScreen" type="Node2D"]
+
+[node name="TitleIMG" type="TextureRect" parent="."]
+texture_filter = 1
+offset_top = 240.0
+offset_right = 256.0
+offset_bottom = 480.0
+texture = ExtResource("1_fgkus")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TitleIMG"]
+libraries = {
+&"": SubResource("AnimationLibrary_mgrm8")
+}
+autoplay = "starting-scroll"
+
+[node name="Press_Start" type="Label" parent="."]
+visible = false
+texture_filter = 1
+offset_left = 87.0
+offset_top = 213.0
+offset_right = 175.0
+offset_bottom = 236.0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_sa3yf")
+theme_override_font_sizes/font_size = 8
+text = "PRESS START"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Press_Start"]
+libraries = {
+&"": SubResource("AnimationLibrary_e54dn")
+}
+autoplay = "flashing"
